@@ -1,0 +1,99 @@
+[
+  {
+    "plantId": 1,
+    "plantName": "Snake Plant",
+    "category": "Air Purifier",
+    "price": 18,
+    "rating": 4.8,
+    "availableStock": 10,
+    "careLevel": "Easy",
+    "description": "A hardy plant that purifies indoor air and thrives in low light.",
+    "image": "https://i.ibb.co.com/V0s8FtbM/istockphoto-1282998105-2048x2048.jpg",
+    "providerName": "UrbanGreen Studio"
+  },
+  {
+    "plantId": 2,
+    "plantName": "Peace Lily",
+    "category": "Flowering Plant",
+    "price": 25,
+    "rating": 4.6,
+    "availableStock": 8,
+    "careLevel": "Medium",
+    "description": "Elegant white blooms that filter the air and brighten any room.",
+    "image": "https://i.ibb.co.com/RTMPnqBx/photo-1742495175299-9650e4b55396.jpg",
+    "providerName": "GreenLeaf Nursery"
+  },
+  {
+    "plantId": 3,
+    "plantName": "Aloe Vera",
+    "category": "Succulent",
+    "price": 15,
+    "rating": 4.7,
+    "availableStock": 12,
+    "careLevel": "Easy",
+    "description": "A succulent with medicinal properties and low maintenance needs.",
+    "image": "https://i.ibb.co.com/twJ47WWx/premium-photo-1675277979716-6d47727f6355.jpg",
+    "providerName": "Herbal Greens"
+  },
+  {
+    "plantId": 4,
+    "plantName": "Fiddle Leaf Fig",
+    "category": "Decorative",
+    "price": 45,
+    "rating": 4.5,
+    "availableStock": 5,
+    "careLevel": "Hard",
+    "description": "A trendy indoor tree with large glossy leaves that adds style.",
+    "image": "https://i.ibb.co.com/dJJ8NmBY/photo-1616173976697-efef88b2e860.jpg",
+    "providerName": "UrbanGreen Studio"
+  },
+  {
+    "plantId": 5,
+    "plantName": "Spider Plant",
+    "category": "Air Purifier",
+    "price": 20,
+    "rating": 4.9,
+    "availableStock": 15,
+    "careLevel": "Easy",
+    "description": "A resilient plant that produces ‘babies’ and purifies the air.",
+    "image": "https://i.ibb.co.com/hFQP5z1Q/photo-1575032558058-683487d88fb1.jpg",
+    "providerName": "GreenLeaf Nursery"
+  },
+  {
+    "plantId": 6,
+    "plantName": "Rubber Plant",
+    "category": "Decorative",
+    "price": 30,
+    "rating": 4.4,
+    "availableStock": 7,
+    "careLevel": "Medium",
+    "description": "Glossy leaves and easy care make it a perfect indoor plant.",
+    "image": "https://i.ibb.co.com/4ZnKZ60Y/premium-photo-1680528165482-2b008fa8fa41.jpg",
+    "providerName": "Herbal Greens"
+  },
+  {
+    "plantId": 7,
+    "plantName": "Boston Fern",
+    "category": "Air Purifier",
+    "price": 22,
+    "rating": 4.5,
+    "availableStock": 9,
+    "careLevel": "Medium",
+    "description": "A lush fern that removes indoor toxins and adds greenery.",
+    "image": "https://i.ibb.co.com/0j7YM548/photo-1526744603200-a2792eb71ed6.jpg",
+    "providerName": "GreenLeaf Nursery"
+  },
+  {
+    "plantId": 8,
+    "plantName": "Orchid",
+    "category": "Flowering Plant",
+    "price": 35,
+    "rating": 4.6,
+    "availableStock": 6,
+    "careLevel": "Hard",
+    "description": "Elegant and exotic blooms perfect for bright spaces.",
+    "image": "https://i.ibb.co.com/rRpd8Z4H/istockphoto-648724788-2048x2048.jpg",
+    "providerName": "UrbanGreen Studio"
+  }
+  
+]

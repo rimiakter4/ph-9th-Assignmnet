@@ -6,7 +6,7 @@ import { Outlet } from 'react-router';
 
 const HomeLayouts = () => {
     return (
-        <div>
+        <div >
             <header>
             <Navbar></Navbar>
             </header>

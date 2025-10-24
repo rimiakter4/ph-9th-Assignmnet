@@ -14,10 +14,10 @@ const Navbar = () => {
       </div>
       <ul
         tabIndex={0}
-        className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
-       <li > <Link>Home</Link></li>
+        className="menu menu-sm dropdown-content z-50 bg-base-100 rounded-box text-[#49da36] font-semibold  mt-3 w-52 p-2 shadow">
+       <li > <Link to='/'>Home</Link></li>
         <li>
-          <Link >Plants </Link>
+          <Link to='/plants'>Plants </Link>
         
         </li>
           <li><Link >My Profile</Link></li>
@@ -28,23 +28,24 @@ const Navbar = () => {
     '>
       <img  src={navimg} className=' w-[70px] hidden lg:block ' alt="" />
 
-         <h1 className='bg-linear-to-l from-[#39e75f] to-[#00c04b]  bg-clip-text text-transparent font-bold text-2xl'> GreenNest</h1> </div></Link>
+         <h1 className='bg-linear-to-l from-[#33b845] to-[#36802d]  bg-clip-text text-transparent font-bold text-2xl'> GreenNest</h1> </div></Link>
 
 
   </div>
   <div className="navbar-center hidden lg:flex ">
-    <ul className="menu menu-horizontal px-1 gap-6 text-[20px]">
+    <ul className="menu menu-horizontal px-1 gap-6 text-[#1b830d] font-semibold text-[20px]">
      <li > <Link to='/'>Home</Link></li>
       
    
        <li> <Link to='/Plants'> Plants</Link></li>
       
 
-      <li><Link to='/profile'> My Profile</Link></li>
+      <li><Link to='/profile'>My Profile</Link></li>
     </ul>
   </div>
   <div className="navbar-end">
-    <a  target='_blank' href="https://github.com/rimiakter4" className="btn bg-linear-to-l lg:w-[100px] w-[100px]   from-[#2fbe4e] to-[#00c04b] text-white text-semibold"> Login</a>
+    <a  target='_blank' href="https://github.com/rimiakter4" className="btn bg-linear-to-l lg:w-[100px] w-[100px]   from-[#32a74b] to-[#36802d] text-white text-semibold"> Login</a>
+      <a  target='_blank' href="https://github.com/rimiakter4" className="btn  bg-linear-to-l lg:w-[100px] w-[100px]   from-[#38b352] to-[#45973a] text-white text-semibold"> Register</a>
   </div>
   
     

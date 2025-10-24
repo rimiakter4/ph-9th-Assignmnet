@@ -1,6 +1,8 @@
 import { createBrowserRouter } from "react-router";
 import HomeLayouts from "../Layouts/HomeLayouts";
 import Home from "../Pages/Home";
+import Plants from "../Pages/plants";
+import TopIndoorPlant from "../Pages/TopIndoorPlant";
 
 const router =createBrowserRouter([{
 
@@ -8,11 +10,22 @@ const router =createBrowserRouter([{
   element: <HomeLayouts></HomeLayouts>,
   children:[{
     path:"",
-    element:<Home></Home>
+    element:<Home></Home>,
+    // loader:()=>fetch('/plants.json')
+  },
+  {
+    path:'/topPlants/:plantId',
+    element:<TopIndoorPlant></TopIndoorPlant>,
+loader: () => fetch("/plants.json")
+
+
   },
 {
-    
-}]
+    path:'/plants',
+    element:<Plants></Plants>,
+   
+}
+]
 
 
 
