@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import Navbar from '../Components/header/Navbar';
 import Footer from '../Components/Footer';
 
@@ -9,8 +9,9 @@ const Plants = () => {
 
     return (
         <div className='mb-7'>
-           
-        <TopIndoorPlant></TopIndoorPlant>
+           <Suspense fallback= {<span className="loading loading-dots loading-xl"></span>
+}> <TopIndoorPlant></TopIndoorPlant> </Suspense>
+       
            
         </div>
     );

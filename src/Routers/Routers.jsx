@@ -3,6 +3,11 @@ import HomeLayouts from "../Layouts/HomeLayouts";
 import Home from "../Pages/Home";
 import Plants from "../Pages/plants";
 import TopIndoorPlant from "../Pages/TopIndoorPlant";
+import Login from "../Pages/Login";
+import Register from "../Pages/Register";
+import AuthenticationLayout from "../Layouts/AuthenticationLayout";
+import Eorr from "../Pages/Eorr";
+import PlantDetails from "../Pages/PlantDetails";
 
 const router =createBrowserRouter([{
 
@@ -14,12 +19,13 @@ const router =createBrowserRouter([{
     // loader:()=>fetch('/plants.json')
   },
   {
-    path:'/topPlants/:plantId',
-    element:<TopIndoorPlant></TopIndoorPlant>,
-loader: () => fetch("/plants.json")
+    path:'/topPlants',
+    element:<TopIndoorPlant></TopIndoorPlant>
+
 
 
   },
+ 
 {
     path:'/plants',
     element:<Plants></Plants>,
@@ -33,14 +39,30 @@ loader: () => fetch("/plants.json")
 }
 ,{
     path:'/auth',
-    element : <h2> authentication layout </h2>
+    element :<AuthenticationLayout></AuthenticationLayout>,
+    children:[
+
+      {
+        path:'/auth/login',
+        element:<Login></Login>
+      },
+      {
+        path:'/auth/register',
+        element:<Register></Register>
+      }
+    ]
 }
 ,
 {
     path : '/*',
-    element: <h2>eoror404</h2>
-}
+    element: <Eorr></Eorr>
+},
 
+ { path:'/plant/:plantId',
+    element:<PlantDetails></PlantDetails>,
+    loader:()=>fetch('/plants.json')
+
+  },
 
 
 

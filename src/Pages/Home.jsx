@@ -6,6 +6,9 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import TopIndoorPlant from './TopIndoorPlant';
 import Plants from './plants';
 import TipsCare from './TipsCare';
+import CearExpert from './CearExpert';
+
+
 
 
 
@@ -91,7 +94,7 @@ const Home = () => {
 
 <div>
   <Suspense fallback= {<span className="loading loading-dots loading-xl"></span>
-} > <TopIndoorPlant></TopIndoorPlant>
+}> <TopIndoorPlant></TopIndoorPlant>
   </Suspense>
   
   {/* <Plants></Plants> */}
@@ -100,8 +103,14 @@ const Home = () => {
 
 <section className='lg:w-10/12 w-full mx-auto mt-19'>
 <h1 className='lg:text-4xl text-2xl font-bold text-center mb-4'>  Plant Care Tips Section</h1>
+
 <TipsCare></TipsCare>
 
+</section>
+<section  className='lg:w-10/12 w-full mx-auto mt-19 '>
+<h1 className='lg:text-4xl text-2xl font-bold text-center mb-4' >Meet Our Green Experts</h1>
+
+<CearExpert></CearExpert>
 </section>
 
       </div>

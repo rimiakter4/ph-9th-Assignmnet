@@ -1,7 +1,10 @@
 import React from 'react';
+import { NavLink } from 'react-router';
+
 
 const PlantCard = ({plant}) => {
-const {plantName,availableStock,description,price,rating,image}=plant;
+const {plantName,availableStock,description,price,rating,image,plantId}=plant;
+
     return ( 
   
         <div>
@@ -46,17 +49,22 @@ const {plantName,availableStock,description,price,rating,image}=plant;
     </div>
 
     <div className="card-actions mt-4">
-      <button className="btn bg-lime-600 btn-sm text-white gap-2">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          className="h-4 w-4"
-          viewBox="0 0 20 20"
-          fill="currentColor"
-        >
-          <path d="M10 2C6.686 2 4 4.686 4 8c0 3.314 2.686 6 6 6s6-2.686 6-6c0-3.314-2.686-6-6-6zM6 14a4 4 0 018 0v2H6v-2z" />
-        </svg>
-        View Details
-      </button>
+     
+      <NavLink
+  to={`/plant/${plantId}`}
+  className="btn bg-lime-600 btn-sm text-white gap-2 flex items-center"
+>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    className="h-4 w-4"
+    viewBox="0 0 20 20"
+    fill="currentColor"
+  >
+    <path d="M10 2C6.686 2 4 4.686 4 8c0 3.314 2.686 6 6 6s6-2.686 6-6c0-3.314-2.686-6-6-6zM6 14a4 4 0 018 0v2H6v-2z" />
+  </svg>
+  View Details
+</NavLink>
+
 
     
     </div> 

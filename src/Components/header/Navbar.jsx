@@ -44,8 +44,8 @@ const Navbar = () => {
     </ul>
   </div>
   <div className="navbar-end">
-    <a  target='_blank' href="https://github.com/rimiakter4" className="btn bg-linear-to-l lg:w-[100px] w-[100px]   from-[#32a74b] to-[#36802d] text-white text-semibold"> Login</a>
-      <a  target='_blank' href="https://github.com/rimiakter4" className="btn  bg-linear-to-l lg:w-[100px] w-[100px]   from-[#38b352] to-[#45973a] text-white text-semibold"> Register</a>
+    <Link to='/auth/login' target='_blank' href="https://github.com/rimiakter4" className="btn bg-linear-to-l lg:w-[100px] w-[100px]   from-[#32a74b] to-[#36802d] text-white text-semibold"> Login</Link>
+      <Link to='/auth/register'  target='_blank' href="https://github.com/rimiakter4" className="btn  bg-linear-to-l lg:w-[100px] w-[100px]   from-[#38b352] to-[#45973a] text-white text-semibold"> Register</Link>
   </div>
   
     
