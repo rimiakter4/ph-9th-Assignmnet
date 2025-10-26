@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { createContext } from 'react';
 import app from '../Firebase/Firebase.config';
 export const AuthContext = createContext();
-import { createUserWithEmailAndPassword, getAuth, onAuthStateChanged, signOut } from "firebase/auth";
+import { createUserWithEmailAndPassword, getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "firebase/auth";
 const auth = getAuth(app);
 const Provider = ({children}) => {
     const [user,setUser]=useState(null);
@@ -17,6 +17,9 @@ const logout=()=>{
     return signOut(auth);
 }
 
+const signin=(email,password)=>{
+    return signInWithEmailAndPassword(auth,email,password)
+}
 
 
     useEffect(()=>{
@@ -28,7 +31,7 @@ return()=>{
 unsubcribe()
 }
     },[])
-    const authData={user,setUser,createUser,logout}
+    const authData={user,setUser,createUser,logout, signin}
     return <AuthContext.Provider value={authData}>{children}
  </AuthContext.Provider>;
 };

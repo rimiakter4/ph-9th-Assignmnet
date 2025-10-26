@@ -29,7 +29,7 @@ const Navbar = () => {
           <Link to='/plants'>Plants </Link>
         
         </li>
-          <li><Link >My Profile</Link></li>
+          <li><Link to='/auth/auth'>My Profile</Link></li>
       
       </ul>
     </div>
@@ -49,7 +49,7 @@ const Navbar = () => {
        <li> <Link to='/Plants'> Plants</Link></li>
       
 
-      <li><Link to='/profile'>My Profile</Link></li>
+      <li><Link to='/auth/login'>My Profile</Link></li>
     </ul>
   </div>
   <div className="navbar-end">

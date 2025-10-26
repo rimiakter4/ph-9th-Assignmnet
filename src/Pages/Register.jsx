@@ -26,6 +26,7 @@ createUser(email, password)
 
  
       toast.success('Registration Successful!');
+        form.reset();
     })
    .catch((error) => {
         console.error(error);
