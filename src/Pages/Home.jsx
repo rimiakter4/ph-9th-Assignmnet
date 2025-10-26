@@ -7,6 +7,7 @@ import TopIndoorPlant from './TopIndoorPlant';
 import Plants from './plants';
 import TipsCare from './TipsCare';
 import CearExpert from './CearExpert';
+import { AuthContext } from '../AuthProvider/Provider';
 
 
 
@@ -15,8 +16,15 @@ import CearExpert from './CearExpert';
 
 const Home = () => {
 
+
     return (
       <div> 
+        <div>
+          {
+            import.meta.env.VITE_name
+          }
+         
+        </div>
   
   <div className="flex rounded-5xl flex-col min-h-screen">
       

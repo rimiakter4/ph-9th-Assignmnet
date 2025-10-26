@@ -1,8 +1,17 @@
-import React from 'react';
+import React, {  use } from 'react';
 import navimg from '../../assets/image.png'
 
 import { Link } from 'react-router';
+import { AuthContext } from '../../AuthProvider/Provider';
+import { toast } from 'react-toastify';
+
 const Navbar = () => {
+    const {user,logout}=use(AuthContext);
+    const handellogout=()=>{
+      logout().then(()=>toast("You Sucessfully LogOut")).catch((eorr)=>console.log(eorr))
+    }
+
+
     return (
         <div>
             <div >
@@ -44,13 +53,23 @@ const Navbar = () => {
     </ul>
   </div>
   <div className="navbar-end">
-    <Link to='/auth/login' target='_blank' href="https://github.com/rimiakter4" className="btn bg-linear-to-l lg:w-[100px] w-[100px]   from-[#32a74b] to-[#36802d] text-white text-semibold"> Login</Link>
-      <Link to='/auth/register'  target='_blank' href="https://github.com/rimiakter4" className="btn  bg-linear-to-l lg:w-[100px] w-[100px]   from-[#38b352] to-[#45973a] text-white text-semibold"> Register</Link>
+    {
+      user? <button onClick={handellogout} className="btn bg-linear-to-l lg:w-[100px] w-[100px]   from-[#32a74b] to-[#36802d] text-white text-semibold">Log Out</button> :<Link to='/auth/login' target='_blank' href="https://github.com/rimiakter4" className="btn bg-linear-to-l lg:w-[100px] w-[100px]   from-[#32a74b] to-[#36802d] text-white text-semibold"> Login</Link>
+    }
+    {
+      user?'':    <Link to='/auth/register'  target='_blank' href="https://github.com/rimiakter4" className="btn  bg-linear-to-l lg:w-[100px] w-[100px]   from-[#38b352] to-[#45973a] text-white text-semibold"> Register</Link>
+     
+    }
+
+      <div>
+           {user && user.email}
+        </div>
   </div>
   
     
 </div>
         </div>
+        
             
         </div>
     );
