@@ -54,7 +54,7 @@ const Login = () => {
 
     resetPaword(email)
       .then(() => {
-      alert("Please check your email to reset password!");
+      toast("Please check your email to reset password!");
       })
       .catch((error) => {
         toast.error(error.message);
@@ -64,11 +64,11 @@ const Login = () => {
   const handleGoogle = () => {
     googleLogin()
       .then(() => {
-        toast.success("LogIn Successfully!");
+        toast("LogIn Successfully!");
         navigate('/');
       })
       .catch((err) => {
-        toast.error("Google Login Failed: " + err.message);
+        toast("Google Login Failed: " + err.message);
       });
   };
 

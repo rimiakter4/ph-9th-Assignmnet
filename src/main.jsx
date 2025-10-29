@@ -12,7 +12,7 @@ createRoot(document.getElementById('root')).render(
  
 
    
-    <Provider> <RouterProvider router={router}></RouterProvider> </Provider>
-   <ToastContainer />
+    <Provider> <RouterProvider router={router}></RouterProvider>    <ToastContainer /> </Provider>
+
   </StrictMode>,
 )

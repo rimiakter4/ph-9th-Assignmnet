@@ -55,7 +55,7 @@ const Register = () => {
       })
       .catch((error) => {
         console.error(error);
-        alert(error.message);
+        toast(error.message);
       });
   };
 
@@ -104,3 +104,4 @@ const Register = () => {
 };
 
 export default Register;
+
