@@ -30,7 +30,7 @@ const Navbar = () => {
           <Link to='/plants'>Plants </Link>
         
         </li>
-          <li><Link to='/auth/auth'>My Profile</Link></li>
+          <li><Link to='/profile'>My Profile</Link></li>
       
       </ul>
     </div>

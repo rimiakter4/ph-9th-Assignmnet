@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { createContext } from 'react';
 import app from '../Firebase/Firebase.config';
 export const AuthContext = createContext();
-import { createUserWithEmailAndPassword, getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile } from "firebase/auth";
+import { createUserWithEmailAndPassword, getAuth, GoogleAuthProvider, onAuthStateChanged, sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile } from "firebase/auth";
 
 const auth = getAuth(app);
 const Provider = ({children}) => {
@@ -24,6 +24,9 @@ const logout=()=>{
     return signOut(auth);
 }
 
+const resetPaword=(email)=>{
+    return sendPasswordResetEmail(auth,email)
+}
 const signin=(email,password)=>{
     return signInWithEmailAndPassword(auth,email,password)
 }
@@ -41,7 +44,7 @@ return()=>{
 unsubcribe()
 }
     },[])
-    const authData={user,setUser,createUser,logout, signin,loading,setLoading,updateUser,googleLogin}
+    const authData={user,setUser,createUser,logout, signin,loading,setLoading,updateUser,googleLogin,resetPaword}
     return <AuthContext.Provider value={authData}>{children}
  </AuthContext.Provider>;
 };

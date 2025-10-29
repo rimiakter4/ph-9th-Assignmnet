@@ -1,14 +1,15 @@
 
-import React, { useContext, useState } from 'react';
+import React, { useContext, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { AuthContext } from '../AuthProvider/Provider';
 import { toast } from 'react-toastify';
 import { FaGoogle, FaEye, FaEyeSlash } from 'react-icons/fa';
 
 const Login = () => {
-  const { signin,googleLogin} = useContext(AuthContext); 
+  const { signin, googleLogin, resetPaword } = useContext(AuthContext);
   const navigate = useNavigate();
   const location = useLocation();
+  const emailref = useRef();
 
   const [error, setError] = useState("");
   const [passwordError, setPasswordError] = useState("");
@@ -34,25 +35,37 @@ const Login = () => {
     }
 
     signin(email, password)
-      .then((result) => {
-        console.log(result)
-        toast.success(" LogIn Successfully!");
+      .then(() => {
+        toast.success("LogIn Successfully!");
         form.reset();
-        navigate(location.state ? location.state : '/'); 
+        navigate(location.state ? location.state : '/');
       })
       .catch((err) => {
         setError(err.code);
       });
   };
 
-  
+  const handelpass = () => {
+    const email = emailref.current.value;
+    if (!email) {
+      toast.error("Please enter your email first!");
+      return;
+    }
+
+    resetPaword(email)
+      .then(() => {
+      alert("Please check your email to reset password!");
+      })
+      .catch((error) => {
+        toast.error(error.message);
+      });
+  };
+
   const handleGoogle = () => {
-   googleLogin()
- 
-      .then((result) => {
-        toast.success(" LogIn Successfully!");
-             navigate('/');console.log(result)
-      
+    googleLogin()
+      .then(() => {
+        toast.success("LogIn Successfully!");
+        navigate('/');
       })
       .catch((err) => {
         toast.error("Google Login Failed: " + err.message);
@@ -61,8 +74,8 @@ const Login = () => {
 
   return (
     <div>
-      <div className="card bg-lime-800 hover:shadow-2xl shadow-md text-white w-[450px] h-[480px] mx-auto my-28 shrink-0 transition-shadow duration-300">
-        <h1 className="text-center text-4xl font-bold mt-4">Login your account</h1>
+      <div className="card bg-lime-800 hover:shadow-2xl shadow-md text-white w-[300px] lg:w-[450px] lg:h-[480px] mx-auto my-28 shrink-0 transition-shadow duration-300">
+        <h1 className="text-center lg:text-4xl text-2xl font-bold mt-4">Login your account</h1>
         <form onSubmit={handleLogin} className="card-body">
           <fieldset className="fieldset">
             <label className="label">Email</label>
@@ -70,6 +83,7 @@ const Login = () => {
               name="email"
               required
               type="email"
+              ref={emailref} 
               className="input w-full text-black"
               placeholder="Email"
             />
@@ -92,12 +106,17 @@ const Login = () => {
             </div>
 
             {passwordError && <p className="text-red-600">{passwordError}</p>}
-            <div><a className="link link-hover">Forgot password?</a></div>
+
+            <div>
+              <a onClick={handelpass} className="link link-hover">Forgot password?</a>
+            </div>
+
             {error && <p className="text-red-600">{error}</p>}
 
             <button type="submit" className="btn mt-4 w-full">Login</button>
 
             <p className='text-center text-xl font-bold mt-3'>OR</p>
+
             <button
               type="button"
               onClick={handleGoogle}

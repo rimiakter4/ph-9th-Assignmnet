@@ -61,7 +61,7 @@ const Register = () => {
 
   return (
     <div>
-      <div className="card bg-lime-800 hover:shadow-2xl shadow-md text-white hover:shadow-lime-400/50 transition-shadow duration-300 w-[450px] h-fit mx-auto my-20 shrink-0">
+      <div className="card bg-lime-800 hover:shadow-2xl shadow-md text-white hover:shadow-lime-400/50 transition-shadow duration-300 w-[340px] lg:w-[450px] h-fit mx-auto my-20 shrink-0">
         <h1 className='text-center text-4xl font-bold mt-4'>Register your account</h1>
         <form onSubmit={handleRegister} className="card-body">
           <fieldset className="fieldset">
