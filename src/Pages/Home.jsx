@@ -8,6 +8,7 @@ import Plants from './plants';
 import TipsCare from './TipsCare';
 import CearExpert from './CearExpert';
 import { AuthContext } from '../AuthProvider/Provider';
+import PlantWeek from './plantWeek';
 
 
 
@@ -119,6 +120,11 @@ const Home = () => {
 <h1 className='lg:text-4xl text-2xl font-bold text-center mb-4' >Meet Our Green Experts</h1>
 
 <CearExpert></CearExpert>
+</section>
+<section  className='lg:w-10/12 w-full mx-auto mt-19 '>
+<h1 className='lg:text-4xl text-2xl font-bold text-center mb-4' >Plant of the Week</h1>
+
+<PlantWeek></PlantWeek>
 </section>
 
       </div>
