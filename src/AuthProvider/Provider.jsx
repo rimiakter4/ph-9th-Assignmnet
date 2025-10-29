@@ -3,11 +3,18 @@ import { useState } from 'react';
 import { createContext } from 'react';
 import app from '../Firebase/Firebase.config';
 export const AuthContext = createContext();
-import { createUserWithEmailAndPassword, getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "firebase/auth";
+import { createUserWithEmailAndPassword, getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile } from "firebase/auth";
+
 const auth = getAuth(app);
 const Provider = ({children}) => {
     const [user,setUser]=useState(null);
+    const [loading,setLoading]=useState(true)
+    const provider = new GoogleAuthProvider();
     console.log(setUser)
+
+    const googleLogin=()=>{
+     return signInWithPopup(auth,provider)
+    }
     const createUser=(email,password)=>{
 
         return createUserWithEmailAndPassword(auth,email,password)
@@ -20,18 +27,21 @@ const logout=()=>{
 const signin=(email,password)=>{
     return signInWithEmailAndPassword(auth,email,password)
 }
+const updateUser=(updateDta)=>{
+    return updateProfile(auth.currentUser,updateDta);
 
-
+}
     useEffect(()=>{
         
 const unsubcribe=onAuthStateChanged(auth,(currentuser)=>{
-    setUser(currentuser)
+    setUser(currentuser);
+    setLoading(false)
 });
 return()=>{
 unsubcribe()
 }
     },[])
-    const authData={user,setUser,createUser,logout, signin}
+    const authData={user,setUser,createUser,logout, signin,loading,setLoading,updateUser,googleLogin}
     return <AuthContext.Provider value={authData}>{children}
  </AuthContext.Provider>;
 };

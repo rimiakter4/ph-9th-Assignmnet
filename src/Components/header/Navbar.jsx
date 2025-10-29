@@ -7,6 +7,7 @@ import { toast } from 'react-toastify';
 
 const Navbar = () => {
     const {user,logout}=use(AuthContext);
+    console.log(user)
     const handellogout=()=>{
       logout().then(()=>toast("You Sucessfully LogOut")).catch((eorr)=>console.log(eorr))
     }
@@ -49,7 +50,7 @@ const Navbar = () => {
        <li> <Link to='/Plants'> Plants</Link></li>
       
 
-      <li><Link to='/auth/login'>My Profile</Link></li>
+      <li><Link to='/profile'>My Profile</Link></li>
     </ul>
   </div>
   <div className="navbar-end">
@@ -61,9 +62,9 @@ const Navbar = () => {
      
     }
 
-      <div>
+      {/* <div>
            {user && user.email}
-        </div>
+        </div> */}
   </div>
   
     

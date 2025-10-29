@@ -8,6 +8,9 @@ import Register from "../Pages/Register";
 import AuthenticationLayout from "../Layouts/AuthenticationLayout";
 import Eorr from "../Pages/Eorr";
 import PlantDetails from "../Pages/PlantDetails";
+import PrivateRouter from "../AuthProvider/PrivateRouter";
+import MyProfile from "../Pages/MyProfile";
+import PrivateProfile from "../AuthProvider/PrivateProfile";
 
 const router =createBrowserRouter([{
 
@@ -59,10 +62,14 @@ const router =createBrowserRouter([{
 },
 
  { path:'/plant/:plantId',
-    element:<PlantDetails></PlantDetails>,
+    element:<PrivateRouter><PlantDetails></PlantDetails></PrivateRouter> ,
     loader:()=>fetch('/plants.json')
 
   },
+  {
+    path:'/profile',
+    element:<PrivateProfile><MyProfile></MyProfile></PrivateProfile>
+  }
 
 
 
