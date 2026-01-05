@@ -61,7 +61,7 @@ const TipsCare = () => {
       <h2>Peace Lily</h2>
       <p class="tip watering"><span class="icon">💧</span>Keep soil slightly moist; don’t overwater.</p>
       <p class="tip sunlight"><span class="icon">☀️</span>Low to medium indirect light.</p>
-      <p class="tip fertilizer"><span class="icon">🌿</span>Fertilize every 6 weeks in spring & summer.</p>
+      <p class="tip fertilizer"><span class="icon">🌿</span>Fertilize every 6 weeks in spring & summer friendly.</p>
     </div>
               </div>
             </div>

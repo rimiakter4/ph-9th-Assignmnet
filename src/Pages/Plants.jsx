@@ -12,8 +12,8 @@ const Plants = () => {
            <Suspense fallback= {<span className="loading loading-dots loading-xl"></span>
 }> <TopIndoorPlant></TopIndoorPlant> </Suspense>
        
-           
-        </div>
+        </div>   
+        
     );
 };
 
