@@ -6,7 +6,7 @@ import { toast } from 'react-toastify';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
 
 const Register = () => {
-  const { createUser, setUser, updateUser } = useContext(AuthContext);
+  const { createUser, setUser,updateUser } = useContext(AuthContext);
   const navigate = useNavigate();
   const [passwordError, setPasswordError] = useState("");
   const [showPassword, setShowPassword] = useState(false); 
@@ -52,6 +52,7 @@ const Register = () => {
         toast.success(" Registration Successful!");
         form.reset();
         navigate('/');
+        console.log(result)
       })
       .catch((error) => {
         console.error(error);
